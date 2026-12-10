@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Meridian CRM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/meridian.css" />
+  <style>
+    .auth-layout { min-height:100vh; display:grid; grid-template-columns:1fr 1fr; position:relative; z-index:1; }
+    .auth-visual { background:linear-gradient(150deg, #0b1022, #111834); border-right:1px solid var(--border); padding:48px; display:flex; flex-direction:column; justify-content:space-between; }
+    .auth-form-col { display:flex; align-items:center; justify-content:center; padding:32px 20px; }
+    .auth-card { width:100%; max-width:430px; background:var(--bg-surface); border:1px solid var(--border-strong); border-radius:20px; padding:32px; box-shadow:var(--shadow-lg); }
+    .auth-alert { padding:10px 13px; border-radius:10px; font-size:13px; margin-bottom:14px; display:none; }
+    .auth-alert.error { display:block; background:var(--danger-soft); color:var(--danger); border:1px solid rgba(239,68,68,0.3); }
+    .auth-alert.success { display:block; background:var(--success-soft); color:var(--success); border:1px solid rgba(16,185,129,0.3); }
+    .demo-box { margin-top:18px; padding:12px 14px; border-radius:12px; background:var(--bg-surface-2); border:1px dashed var(--border-strong); font-size:12px; color:var(--text-secondary); }
+    @media (max-width: 900px) { .auth-layout { grid-template-columns:1fr; } .auth-visual { display:none; } }
+  </style>
+</head>
+<body class="app-ambient">
+  <div class="auth-layout">
+    <aside class="auth-visual">
+      <a href="/" class="brand-mark" style="color:var(--text-primary);text-decoration:none;">
+        <div class="brand-logo">M</div>
+        <div class="brand-text"><strong>Meridian OS</strong><span>Enterprise CRM</span></div>
+      </a>
+      <div>
+        <span class="badge badge-primary" style="margin-bottom:14px;">Zero-Trust Multi-Tenant Security</span>
+        <h1 style="font-size:36px;line-height:1.12;margin:0 0 14px;">Precision control across sales, support, finance &amp; automation.</h1>
+        <p style="color:var(--text-secondary);font-size:15px;">Protected by JWT + Session CSRF authentication, TOTP two-factor verification, brute-force lockout protection, and immutable audit logs.</p>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);">Meridian Dynamics Enterprise Platform &copy; 2026</div>
+    </aside>
+
+    <main class="auth-form-col">
+      <div class="auth-card">
+        <div id="login-view">
+          <h2 style="margin:0 0 4px;">Welcome back</h2>
+          <p style="margin:0 0 22px;color:var(--text-secondary);font-size:13.5px;">Sign in to your Meridian CRM workspace.</p>
+          <div id="auth-alert" class="auth-alert"></div>
+          <form id="login-form">
+            <div class="form-group">
+              <label class="form-label" for="email">Work Email</label>
+              <input class="form-input" id="email" type="email" required placeholder="admin@meridian.io" autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="password">Password</label>
+              <input class="form-input" id="password" type="password" required placeholder="Enter password" autocomplete="current-password" />
+            </div>
+            <div class="form-group" id="otp-group" style="display:none;">
+              <label class="form-label" for="otp_code">2FA Authenticator Code</label>
+              <input class="form-input font-mono" id="otp_code" type="text" maxlength="6" placeholder="123456" />
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:12.5px;">
+              <a href="#" id="show-forgot-link">Forgot password?</a>
+              <a href="/register.html">Create workspace</a>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;" id="login-btn">Sign In</button>
+          </form>
+
+          <div class="demo-box">
+            <div style="font-weight:700;color:var(--text-primary);margin-bottom:6px;">Seeded Sample Accounts (Dev/Demo)</div>
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemo('admin@meridian.io','Meridian@2026!')">Super Admin: admin@meridian.io</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemo('elena.rostova@meridian.io','Meridian@2026!')">Sales Manager: elena.rostova@meridian.io</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="fillDemo('admin@vanguardbio.io','Vanguard@2026!')">Tenant B Admin: admin@vanguardbio.io</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="forgot-view" style="display:none;">
+          <h2 style="margin:0 0 4px;">Reset Password</h2>
+          <p style="margin:0 0 18px;color:var(--text-secondary);font-size:13.5px;">Request an expiring reset token sent via email.</p>
+          <div id="forgot-alert" class="auth-alert"></div>
+          <form id="forgot-form">
+            <div class="form-group">
+              <label class="form-label">Account Email</label>
+              <input class="form-input" id="forgot-email" type="email" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Send Reset Instructions</button>
+          </form>
+          <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+          <form id="reset-form">
+            <div class="form-group">
+              <label class="form-label">Reset Token</label>
+              <input class="form-input font-mono" id="reset-token" type="text" required placeholder="Paste reset token" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">New Password</label>
+              <input class="form-input" id="reset-password" type="password" required minlength="8" />
+            </div>
+            <button type="submit" class="btn btn-secondary" style="width:100%;">Apply New Password</button>
+          </form>
+          <div style="margin-top:14px;text-align:center;"><a href="#" id="back-login-link">Back to Sign In</a></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function getCookie(name) {
+      const m = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+      return m ? decodeURIComponent(m[2]) : '';
+    }
+    function fillDemo(email, pwd) {
+      document.getElementById('email').value = email;
+      document.getElementById('password').value = pwd;
+    }
+    function showAlert(id, msg, type) {
+      const el = document.getElementById(id);
+      el.className = 'auth-alert ' + type;
+      el.textContent = msg;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('reset_token')) {
+      document.getElementById('login-view').style.display = 'none';
+      document.getElementById('forgot-view').style.display = 'block';
+      document.getElementById('reset-token').value = params.get('reset_token');
+    }
+
+    document.getElementById('show-forgot-link').onclick = (e) => {
+      e.preventDefault();
+      document.getElementById('login-view').style.display = 'none';
+      document.getElementById('forgot-view').style.display = 'block';
+    };
+    document.getElementById('back-login-link').onclick = (e) => {
+      e.preventDefault();
+      document.getElementById('forgot-view').style.display = 'none';
+      document.getElementById('login-view').style.display = 'block';
+    };
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('login-btn');
+      btn.disabled = true; btn.textContent = 'Signing in...';
+      try {
+        const resp = await fetch('/api/auth/login/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+          credentials: 'same-origin',
+          body: JSON.stringify({
+            email: document.getElementById('email').value.trim(),
+            password: document.getElementById('password').value,
+            otp_code: document.getElementById('otp_code').value.trim(),
+          }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          showAlert('auth-alert', data.detail || 'Authentication failed.', 'error');
+        } else if (data.requires_2fa) {
+          document.getElementById('otp-group').style.display = 'flex';
+          showAlert('auth-alert', data.detail, 'success');
+        } else {
+          localStorage.setItem('meridian_access_token', data.tokens.access);
+          localStorage.setItem('meridian_refresh_token', data.tokens.refresh);
+          localStorage.setItem('meridian_session_id', data.session_id || '');
+          window.location.href = '/dashboard.html';
+        }
+      } catch (err) {
+        showAlert('auth-alert', 'Network error connecting to authentication service.', 'error');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Sign In';
+      }
+    });
+
+    document.getElementById('forgot-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const resp = await fetch('/api/auth/forgot-password/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+        body: JSON.stringify({ email: document.getElementById('forgot-email').value.trim() }),
+      });
+      const data = await resp.json();
+      if (data.debug_reset_token) {
+        document.getElementById('reset-token').value = data.debug_reset_token;
+      }
+      showAlert('forgot-alert', data.detail || 'Reset email dispatched.', resp.ok ? 'success' : 'error');
+    });
+
+    document.getElementById('reset-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const resp = await fetch('/api/auth/reset-password/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+        body: JSON.stringify({
+          token: document.getElementById('reset-token').value.trim(),
+          new_password: document.getElementById('reset-password').value,
+        }),
+      });
+      const data = await resp.json();
+      showAlert('forgot-alert', data.detail || 'Updated.', resp.ok ? 'success' : 'error');
+    });
+  </script>
+</body>
+</html>

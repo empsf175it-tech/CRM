@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian OS — Enterprise CRM Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/meridian.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body class="app-ambient">
+  <div class="mobile-backdrop" id="mobile-backdrop"></div>
+  <div class="app-shell">
+    <!-- Collapsible Architectural Rail Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <a href="#dashboard" class="brand-mark" style="color:var(--text-primary);text-decoration:none;">
+          <div class="brand-logo">M</div>
+          <div class="brand-text">
+            <strong>Meridian OS</strong>
+            <span>Enterprise CRM</span>
+          </div>
+        </a>
+        <button class="btn btn-ghost btn-icon" id="sidebar-collapse-btn" title="Collapse sidebar">
+          <i data-lucide="panel-left-close"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="tenant-pill" id="tenant-pill">
+          <div class="tenant-avatar" id="tenant-avatar">M</div>
+          <div class="tenant-pill-text">
+            <strong id="tenant-name">Loading...</strong>
+            <small id="tenant-role">Enterprise</small>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn btn-secondary btn-icon mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="breadcrumbs" id="breadcrumbs">
+            <span>Meridian</span><span>/</span><strong>Dashboard</strong>
+          </div>
+        </div>
+
+        <button class="topbar-search" id="global-search-trigger" type="button">
+          <i data-lucide="search" style="width:16px;height:16px;"></i>
+          <span class="search-placeholder">Search leads, customers, deals, tickets...</span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+
+        <div class="topbar-actions">
+          <!-- Quick Create Menu -->
+          <div class="dropdown" id="quick-create-dropdown">
+            <button class="btn btn-primary btn-sm" id="quick-create-btn" type="button">
+              <i data-lucide="plus"></i><span>Quick Create</span>
+            </button>
+            <div class="dropdown-menu">
+              <button class="dropdown-item" data-quick="lead"><i data-lucide="user-plus" style="width:15px;height:15px;"></i>New Lead</button>
+              <button class="dropdown-item" data-quick="customer"><i data-lucide="building-2" style="width:15px;height:15px;"></i>New Customer</button>
+              <button class="dropdown-item" data-quick="contact"><i data-lucide="contact" style="width:15px;height:15px;"></i>New Contact</button>
+              <button class="dropdown-item" data-quick="deal"><i data-lucide="briefcase" style="width:15px;height:15px;"></i>New Deal</button>
+              <button class="dropdown-item" data-quick="task"><i data-lucide="check-square" style="width:15px;height:15px;"></i>New Task</button>
+              <button class="dropdown-item" data-quick="meeting"><i data-lucide="calendar-plus" style="width:15px;height:15px;"></i>Schedule Meeting</button>
+              <button class="dropdown-item" data-quick="invoice"><i data-lucide="file-spreadsheet" style="width:15px;height:15px;"></i>Create Invoice</button>
+              <button class="dropdown-item" data-quick="ticket"><i data-lucide="life-buoy" style="width:15px;height:15px;"></i>Open Support Ticket</button>
+            </div>
+          </div>
+
+          <!-- Theme & Accent Switcher -->
+          <div class="dropdown" id="theme-dropdown">
+            <button class="btn btn-secondary btn-icon" id="theme-btn" title="Theme & Accent">
+              <i data-lucide="palette"></i>
+            </button>
+            <div class="dropdown-menu" style="padding:12px;min-width:240px;">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;">Appearance</div>
+              <div style="display:flex;gap:6px;margin-bottom:12px;">
+                <button class="btn btn-secondary btn-sm" style="flex:1;" data-set-theme="light">Light</button>
+                <button class="btn btn-secondary btn-sm" style="flex:1;" data-set-theme="dark">Dark</button>
+                <button class="btn btn-secondary btn-sm" style="flex:1;" data-set-theme="system">System</button>
+              </div>
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;">Accent Color</div>
+              <div class="swatch-row" id="accent-swatches">
+                <button class="swatch" data-accent="#6366f1" style="background:#6366f1;" title="Indigo Pulse"></button>
+                <button class="swatch" data-accent="#06b6d4" style="background:#06b6d4;" title="Cyan Meridian"></button>
+                <button class="swatch" data-accent="#10b981" style="background:#10b981;" title="Emerald Signal"></button>
+                <button class="swatch" data-accent="#f59e0b" style="background:#f59e0b;" title="Amber Gold"></button>
+                <button class="swatch" data-accent="#f43f5e" style="background:#f43f5e;" title="Rose Crimson"></button>
+                <button class="swatch" data-accent="#8b5cf6" style="background:#8b5cf6;" title="Violet Nova"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notification Center -->
+          <button class="btn btn-secondary btn-icon" id="notifications-btn" title="Notifications">
+            <i data-lucide="bell"></i>
+            <span class="notif-dot" id="notif-badge" style="display:none;">0</span>
+          </button>
+
+          <!-- User Profile Menu -->
+          <div class="dropdown" id="profile-dropdown">
+            <button class="btn btn-secondary btn-sm" id="profile-btn" type="button" style="gap:8px;padding:5px 10px 5px 6px;">
+              <span class="tenant-avatar" id="user-initials" style="width:26px;height:26px;font-size:11px;border-radius:7px;">U</span>
+              <span id="user-shortname" style="max-width:110px;overflow:hidden;text-overflow:ellipsis;">Account</span>
+            </button>
+            <div class="dropdown-menu">
+              <div style="padding:8px 11px;">
+                <strong id="menu-user-name" style="display:block;font-size:13px;">User</strong>
+                <small id="menu-user-email" style="color:var(--text-muted);font-size:11.5px;">user@company.io</small>
+              </div>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" onclick="location.hash='#settings/profile'"><i data-lucide="user-cog" style="width:15px;height:15px;"></i>Profile &amp; Security</button>
+              <button class="dropdown-item" onclick="location.hash='#settings'"><i data-lucide="sliders" style="width:15px;height:15px;"></i>Workspace Settings</button>
+              <button class="dropdown-item" onclick="window.open('/api/docs/','_blank')"><i data-lucide="code-2" style="width:15px;height:15px;"></i>REST API Docs</button>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" id="logout-btn" style="color:var(--danger);"><i data-lucide="log-out" style="width:15px;height:15px;"></i>Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content" id="page-content"></main>
+    </div>
+  </div>
+
+  <!-- Global Modal -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-box" id="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button class="btn btn-ghost btn-icon" id="modal-close-btn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Detail / Notification Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop">
+    <div class="drawer-panel">
+      <div class="modal-header">
+        <h3 id="drawer-title">Details</h3>
+        <button class="btn btn-ghost btn-icon" id="drawer-close-btn"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body" id="drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- Command Palette & Global Search -->
+  <div class="modal-backdrop" id="palette-backdrop">
+    <div class="modal-box palette-box">
+      <div class="palette-input-row">
+        <i data-lucide="search" style="width:18px;height:18px;color:var(--accent);"></i>
+        <input type="text" class="palette-input" id="palette-input" placeholder="Type to search CRM records or run commands..." autocomplete="off" />
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="palette-results" id="palette-results"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Core Frontend Scripts (Pure Vanilla ES6+) -->
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/charts.js"></script>
+  <script src="/assets/js/ws.js"></script>
+  <script src="/assets/js/command-palette.js"></script>
+  <!-- Feature Module Views -->
+  <script src="/assets/js/modules/dashboard.js"></script>
+  <script src="/assets/js/modules/leads.js"></script>
+  <script src="/assets/js/modules/customers.js"></script>
+  <script src="/assets/js/modules/contacts.js"></script>
+  <script src="/assets/js/modules/deals.js"></script>
+  <script src="/assets/js/modules/tasks.js"></script>
+  <script src="/assets/js/modules/calendar.js"></script>
+  <script src="/assets/js/modules/communications.js"></script>
+  <script src="/assets/js/modules/marketing.js"></script>
+  <script src="/assets/js/modules/support.js"></script>
+  <script src="/assets/js/modules/finance.js"></script>
+  <script src="/assets/js/modules/documents.js"></script>
+  <script src="/assets/js/modules/employees.js"></script>
+  <script src="/assets/js/modules/reports.js"></script>
+  <script src="/assets/js/modules/automation.js"></script>
+  <script src="/assets/js/modules/ai.js"></script>
+  <script src="/assets/js/modules/settings.js"></script>
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>
